@@ -93,7 +93,7 @@ class ProductController extends Controller
             $data = $request->all();
             $product->update($data);
 
-            $product->categories()->attach($request->categories);
+            $product->categories()->sync($request->categories);
             DB::commit();
 
             return redirect()->route('products.index')->with('success', 'Product updated successfully.');
