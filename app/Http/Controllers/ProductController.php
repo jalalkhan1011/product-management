@@ -121,4 +121,11 @@ class ProductController extends Controller
             return back()->with('error', 'Something went wrong!. Please try again.');
         }
     }
+
+    public function product()
+    {
+        $products = Product::with('categories')->paginate(10);
+
+        return view('welcome', compact('products'));
+    }
 }

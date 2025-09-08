@@ -1,42 +1,39 @@
 @extends('layouts.app')
 
-{{-- @extends('layouts.app')
+@section('title', 'Products')
 @section('content')
-<div class="container mx-auto px-4">
-    <h1 class="text-2xl font-bold my-4">{{ isset($product) ? 'Edit' : 'Add' }} Product</h1>
+    <div class="flex justify-between items-center mb-4">
+        <h1 class="text-2xl font-bold">Products</h1> 
+    </div>
 
-    <form action="{{ isset($product) ? route('products.update', $product) : route('products.store') }}" method="POST" class="max-w-lg bg-white p-4 rounded shadow">
-        @csrf
-        @if(isset($product)) @method('PUT') @endif
-
-        <div class="mb-4">
-            <label class="block mb-1">Name</label>
-            <input type="text" name="name" value="{{ $product->name ?? old('name') }}" class="w-full border p-2 rounded">
-        </div>
-
-        <div class="mb-4">
-            <label class="block mb-1">Description</label>
-            <textarea name="description" class="w-full border p-2 rounded">{{ $product->description ?? old('description') }}</textarea>
-        </div>
-
-        <div class="mb-4">
-            <label class="block mb-1">Price</label>
-            <input type="number" step="0.01" name="price" value="{{ $product->price ?? old('price') }}" class="w-full border p-2 rounded">
-        </div>
-
-        <div class="mb-4">
-            <label class="block mb-1">Categories</label>
-            <select name="categories[]" multiple class="w-full border p-2 rounded">
-                @foreach($categories as $cat)
-                    <option value="{{ $cat->id }}" 
-                        @if(isset($product) && $product->categories->contains($cat->id)) selected @endif>
-                        {{ $cat->name }}
-                    </option>
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-white table table-bordered rounded shadow border">
+            <thead class="bg-gray-200">
+                <tr>
+                    <th class="p-2 border">ID</th>
+                    <th class="p-2 border">Name</th>
+                    <th class="p-2 border">Price</th>
+                    <th class="p-2 border">Categories</th>
+                </tr>
+            </thead>
+            <tbody>
+                @php $i=0; @endphp
+                @foreach ($products as $product)
+                    <tr class="border-b">
+                        <td class="p-2">{{ ++$i }}</td>
+                        <td class="p-2">{{ $product->product_name ?? '' }}</td>
+                        <td class="p-2">${{ $product->price ?? 0.0 }}</td>
+                        <td class="p-2">
+                            @foreach ($product->categories as $cat)
+                                <span
+                                    class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-sm">{{ $cat->category_name }}</span>
+                            @endforeach
+                        </td>
+                    </tr>
                 @endforeach
-            </select>
-        </div>
+            </tbody>
+        </table>
+    </div>
 
-        <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Save</button>
-    </form>
-</div>
-@endsection --}}
+    <div class="mt-4">{{ $products->withQueryString()->links() }}</div>
+@endsection
